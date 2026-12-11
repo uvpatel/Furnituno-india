@@ -47,3 +47,5 @@ next-env.d.ts
 
 # Local temp files
 temp/
+docs/design-references/beetlepro/
+docs/design-references/furnituno-local/
