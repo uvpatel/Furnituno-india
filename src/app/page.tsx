@@ -13,6 +13,7 @@ import {
 import { ArrowUpRightIcon, QuoteIcon, ServiceGlyph, StarIcon } from "@/components/sites/furnituno/icons";
 import { ProductCard } from "@/components/sites/furnituno/product-card";
 import { Reveal } from "@/components/sites/furnituno/reveal";
+import { ProjectShowcase } from "@/components/sites/furnituno/home/project-showcase";
 import { HeroSection } from "@/components/sites/furnituno/home/hero-section";
 import { FreshPicksCarousel } from "@/components/sites/furnituno/home/fresh-picks-carousel";
 import { RoomHotspotsSection } from "@/components/sites/furnituno/home/room-hotspots";
@@ -339,42 +340,7 @@ export default function HomePage() {
       </Reveal>
 
       {/* 9. Recent Works (Projects) */}
-      <Reveal className="bp-container py-12 md:py-20">
-        <div className="flex items-end justify-between gap-4 mb-8">
-          <div>
-            <p className="text-[13px] text-[#6f6962] mb-1">recent works</p>
-            <h2 className="font-display text-[30px] md:text-[36px] font-normal tracking-[-0.02em] text-[#151311]">
-              Our Projects
-            </h2>
-          </div>
-          <Link
-            href="/our-projects"
-            className="inline-flex h-10 items-center rounded-full bg-[#151311] px-5 text-[14px] text-white hover:opacity-85 transition-opacity shrink-0"
-          >
-            View all
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {homeProjects.map((proj) => (
-            <Link key={proj.slug} href="/our-projects" className="group block">
-              <div className="overflow-hidden rounded-[18px] bg-[#f4f2ef] aspect-[4/3]">
-                <img
-                  src={proj.image}
-                  alt={proj.title}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-              </div>
-              <div className="mt-3 flex items-baseline justify-between gap-2">
-                <h3 className="font-display text-[19px] font-normal text-[#151311]">
-                  {proj.title}
-                </h3>
-                <span className="text-[13px] text-[#6f6962]">{proj.location}</span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </Reveal>
+      <ProjectShowcase projects={homeProjects} />
 
       {/* 10. Our Blog Preview */}
       <Reveal className="bp-container py-12 md:py-16">
