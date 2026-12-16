@@ -87,10 +87,10 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
       if (grid && images.length) {
         gsap.fromTo(
           images,
-          { scale: 1.075 },
+          { clipPath: "inset(0% 0% 100% 0%)" },
           {
-            scale: 1,
-            duration: 1.15,
+            clipPath: "inset(0% 0% 0% 0%)",
+            duration: 0.95,
             stagger: 0.13,
             ease: "power3.out",
             scrollTrigger: {
@@ -135,10 +135,9 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
         <Link
           data-project-view-all
           href="/our-projects"
-          className="inline-flex h-10 shrink-0 items-center gap-2 self-start rounded-full bg-[#151311] px-5 text-[14px] text-white transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-[#2e2824] active:translate-y-0 sm:self-auto"
+          className="inline-flex h-10 shrink-0 items-center self-start rounded-full bg-[#151311] px-5 text-[14px] text-white transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-[#2e2824] active:translate-y-0 sm:self-auto"
         >
           <span>View all</span>
-          <span aria-hidden="true" className="text-base leading-none">↗</span>
         </Link>
       </div>
 
